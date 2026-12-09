@@ -1,6 +1,6 @@
 # Spears System (`DESIGN.md`)
 
-An opinionated, anti-SaaS design system built around **Spears Sans**, **Glacier × Paul Tol** empirical colour, **PostHog's handbook** (posthog.com/handbook), **Sentry's product craft** (sentry.design), and strict **WCAG 2.2 + APCA** accessibility.
+An opinionated, anti-SaaS design system built around **Spears Sans**, **Glacier × Paul Tol** empirical color, **PostHog's handbook** (posthog.com/handbook), **Sentry's product craft** (sentry.design), and strict **WCAG 2.2 + APCA** accessibility.
 
 **Precedence:** what Cameron says in chat → a project's own design system (if it already has one) → this file.
 
@@ -22,7 +22,7 @@ An opinionated, anti-SaaS design system built around **Spears Sans**, **Glacier 
 
 1. **Skip polished mockups.** Go straight from a rough sketch or wireframe into real code using `spears-tokens.css`. Treat every website and doc like a live product.
 2. **Name the subject, audience, and page's one job** in one sentence. Pull at least one concrete detail from the subject's own world.
-3. **Write or import tokens first.** Every colour, font, space, radius, shadow, motion, and Z-index reads from CSS variables (`spears-tokens.css`). Zero raw hex values in UI components.
+3. **Write or import tokens first.** Every color, font, space, radius, shadow, motion, and Z-index reads from CSS variables (`spears-tokens.css`). Zero raw hex values in UI components.
 4. **Show one real screen early.** Real copy and real numbers—never lorem ipsum.
 5. **Measure, then ship.** Run the checks in section 10. "Done" means checked in a browser, not just built.
 
@@ -34,13 +34,13 @@ An opinionated, anti-SaaS design system built around **Spears Sans**, **Glacier 
 |---|---|---|
 | Body text contrast | `4.5:1` WCAG 2.2 **and** APCA `\|Lc\| ≥ 75` (muted/tags `\|Lc\| ≥ 60`) in both themes | WCAG 2.2 + APCA |
 | Large text (`24px+`, or `19px+` bold) | `3:1` or more | WCAG 2.2, 1.4.3 |
-| Control edges, icons, focus rings, chart marks | `3:1` against adjacent colour | WCAG 2.2, 1.4.11 |
+| Control edges, icons, focus rings, chart marks | `3:1` against adjacent color | WCAG 2.2, 1.4.11 |
 | Smallest text | `12px`. Running text `16px` or more | Rello et al., CHI 2016 |
 | Line length | `45` to `75` characters, aim for `66` | Bringhurst |
 | Body line height | `1.4` to `1.6` (`24px` on `16px`) | WCAG 2.2, 1.4.12 |
 | Hit area | `24px` min anywhere; `44px+` on touch screens | WCAG 2.2, 2.5.8 |
 | Focus | Every interactive element shows a visible `2px` ring on Tab | WCAG 2.2, 2.4.7 |
-| Colour alone | Never the only signal. Status gets a word and an icon shape | WCAG 2.2, 1.4.1 |
+| Color alone | Never the only signal. Status gets a word and an icon shape | WCAG 2.2, 1.4.1 |
 | Colorblind safety | Status & chart hues use Paul Tol Muted / Okabe-Ito pairs (Pine teal, never grass green) | Paul Tol (SRON); Okabe & Ito |
 | Keyboard | Everything works without a mouse, in sensible order | WCAG 2.2, 2.1.1 |
 | Motion | Respects `prefers-reduced-motion`; UI motion stays under `400ms` | WCAG 2.2, 2.3.3 |
@@ -51,9 +51,9 @@ An opinionated, anti-SaaS design system built around **Spears Sans**, **Glacier 
 
 ---
 
-## 4. Colour (Glacier × Paul Tol — empirical nature)
+## 4. Color (Glacier × Paul Tol — empirical nature)
 
-Built in OKLCH from **Paul Tol's Muted Scheme** (distinguishable across protanopia, deuteranopia, and tritanopia) and tuned with **APCA** to prevent glare in Daylight and halation blur in Twilight. Name colours by job, never by hue.
+Built in OKLCH from **Paul Tol's Muted Scheme** (distinguishable across protanopia, deuteranopia, and tritanopia) and tuned with **APCA** to prevent glare in Daylight and halation blur in Twilight. Name colors by job, never by hue.
 
 - **Daylight:** Low-glare chalk mist (`#F1F3F2` canvas, `#FAFBF9` cards, `#E4E8E7` sunken wells), deep slate ink (`#141B1F`), muted slate (`#4B575E`), **Glacier blue** accent (`#1B658A`), distinct inline link (`#165475`).
 - **Twilight (anti-halation dark):** Lifted basalt slate (`#13171A` canvas, `#1B2126` cards, `#0D1012` sunken wells), soft off-white ink (`#E6ECEF`, APCA `Lc −93.9`), muted mist (`#ACB9C2`, APCA `Lc −62.5`), **Glacier cyan** accent (`#7AC4E6` with dark `#13171A` text), inline link (`#89CCE9`).
@@ -104,24 +104,29 @@ Built in OKLCH from **Paul Tol's Muted Scheme** (distinguishable across protanop
 
 ## 8. Writing (PostHog handbook rules)
 
-- Get straight to the point—cut warm-up intros and feature-first fluff ("Introducing...").
-- Ban hedging ("it depends", "it's complicated"). Take a clear stance or give a concrete example.
-- Direct, honest, human, occasionally slightly weird—clear always beats clever.
-- Active voice, present tense, imperative commands. Address the reader as **"you"**, never "the user".
-- Grade 6–8 plain words, American English, sentence case, capitalize specific product names only, numerals with units.
-- Errors state what failed and how to fix it—no apologies, no "Oops", no blame. No emoji in UI.
+Full spec for READMEs, docs, UI labels, and marketing copy lives in [`WRITING.md`](./WRITING.md). Every piece of writing follows PostHog's public handbook:
+
+- **Assume almost nothing, assume readers are busy.** Get straight to the point in the first sentence. Cut warm-up intros and "Introducing..." fluff.
+- **Write like a smart friend.** Direct, honest, human, occasionally slightly weird. State limitations upfront—clear always beats clever.
+- **Ban hedging and buzzwords.** No "it depends," "it's complicated," "leverage," "seamless," "robust," "streamline," or "enables you to."
+- **Active voice, present tense, imperative commands.** Address the reader as **"you,"** never "the user." Use contractions.
+- **Mechanics:** Grade 6–8 plain words, American English, sentence case for headings, Oxford comma, capitalize specific product names only, `allowlist`/`denylist`, numerals with units, zero emoji.
+- **READMEs and docs:** Pitch in one sentence → quick start → what's inside → verification → license. Stop where the code takes over.
+- **Errors:** State what failed and how to fix it—no apologies, no "Oops," no blame.
+- **Verify:** Run `python3 check-writing.py <file>` on every README or doc before calling it done.
 
 ---
 
 ## 9. Avoid the generated look
 
-Never use unless explicitly asked: generic SaaS gradient heroes or glassmorphism blur cards; near-black with acid-green neon; emoji icons; everything centred; big soft drop shadows on every block; cards with coloured left-border stripes; numbered `01 / 02 / 03` markers on non-sequential content; filler KPI tiles; `100vh` hero walls pushing content below the fold.
+Never use unless explicitly asked: generic SaaS gradient heroes or glassmorphism blur cards; near-black with acid-green neon; emoji icons; everything centered; big soft drop shadows on every block; cards with colored left-border stripes; numbered `01 / 02 / 03` markers on non-sequential content; filler KPI tiles; `100vh` hero walls pushing content below the fold.
 
 ---
 
 ## 10. Check before calling it done
 
 1. **Contrast:** Run `python3 check-contrast.py` (verifies WCAG 2.2 + APCA `Lc` in both themes).
+2. **Writing:** Run `python3 check-writing.py <file>` on every README, doc, or markdown file you wrote or edited.
 2. **Widths:** Check `1440px`, `375px`, and `320px`—no sideways scroll, clipping, or overlap.
 3. **Themes:** Both Daylight and Twilight verified.
 4. **Keyboard:** Tab through every control; `2px` focus ring shows and order makes sense.
