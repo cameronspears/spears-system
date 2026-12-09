@@ -113,7 +113,7 @@ Full spec for READMEs, docs, UI labels, and marketing copy lives in [`WRITING.md
 - **Mechanics:** Grade 6–8 plain words, American English, sentence case for headings, Oxford comma, capitalize specific product names only, `allowlist`/`denylist`, numerals with units, zero emoji.
 - **READMEs and docs:** Pitch in one sentence → quick start → what's inside → verification → license. Stop where the code takes over.
 - **Errors:** State what failed and how to fix it—no apologies, no "Oops," no blame.
-- **Verify:** Run `python3 check-writing.py <file>` on every README or doc before calling it done.
+- **Verify (two layers):** Run `python3 check-writing.py <file>` for mechanical rules, then run a fresh cold-read subagent on the final copy to catch clichés, metaphors, and AI filler before calling it done.
 
 ---
 

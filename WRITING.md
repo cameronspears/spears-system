@@ -89,12 +89,20 @@ Organize product and technical docs in layers so readers jump straight to what t
 
 ---
 
-## 7. Check before calling it done
+## 7. Check before calling it done (two-layer verification)
 
-Run the automated prose linter on every README, doc, or markdown file you write or edit:
+Never rely on one check. PostHog pairs an automated linter with a fresh reviewer so mechanical mistakes and unnatural phrasing both get caught:
+
+1. **Layer 1 — Mechanical linter (`check-writing.py`):** Run it on every README, doc, or markdown file you write or edit and fix every issue:
 
 ```bash
 python3 /Users/cam/Projects/open-source/spears-system/check-writing.py README.md
 ```
 
-Fix every error before finishing. Review warnings and keep only intentional exceptions (such as quoting a banned word in a style guide).
+2. **Layer 2 — Fresh cold-read voice check:** For any customer-facing copy, README, or doc edit bigger than a typo, spawn a fresh subagent that sees **only** the final copy (never your reasoning or earlier drafts) and ask it to flag:
+   - Clichés, cute metaphors, or phrasing written just to dodge a banned word ("Your bank sets the pace").
+   - Warm-up sentences or throat-clearing that should be cut so the real answer comes first.
+   - Anything that sounds like AI filler, corporate copy, or a stiff manual instead of a smart friend talking plainly.
+   - Any sentence a reader would have to re-read to understand.
+
+Fix every valid catch before shipping.

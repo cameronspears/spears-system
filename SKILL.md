@@ -22,6 +22,8 @@ Before writing or editing any README, doc, landing page, or UI copy, follow [`WR
 
 ### Writing (READMEs, docs, and copy)
 1. **Follow [`WRITING.md`](./WRITING.md)** (symlinked at `~/.claude/WRITING.md`): direct, honest, active voice, address the reader as "you," sentence case headings, American English, zero corporate buzzwords, zero hedging, zero emoji.
-2. **Verify before calling it done:** Run `python3 /Users/cam/Projects/open-source/spears-system/check-writing.py <file>` and fix every issue.
+2. **Verify before calling it done (two layers):**
+   - Run `python3 /Users/cam/Projects/open-source/spears-system/check-writing.py <file>` and fix every issue.
+   - For any non-trivial README, doc, or customer-facing copy change, run a fresh cold-read subagent on the final copy alone to catch clichés, metaphors, warm-up fluff, and AI-sounding phrasing.
 
 Read the full specification, hard rules, color roles, geometry, components, writing rules, and checklist in [`DESIGN.md`](./DESIGN.md) (symlinked at `~/.claude/DESIGN.md`) and [`WRITING.md`](./WRITING.md) (symlinked at `~/.claude/WRITING.md`).
