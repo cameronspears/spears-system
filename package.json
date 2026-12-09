@@ -1,0 +1,20 @@
+{
+  "name": "spears-system",
+  "version": "1.0.0",
+  "description": "Spears System: Glacier x Paul Tol CSS tokens, agent-ready DESIGN.md & SKILL.md, WCAG + APCA contrast checker, and live interactive specimen.",
+  "main": "spears-tokens.css",
+  "style": "spears-tokens.css",
+  "exports": {
+    ".": "./spears-tokens.css",
+    "./tokens.css": "./spears-tokens.css"
+  },
+  "files": [
+    "spears-tokens.css",
+    "DESIGN.md",
+    "SKILL.md",
+    "check-contrast.py",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT"
+}
