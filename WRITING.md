@@ -1,6 +1,8 @@
-# Spears System writing guide (`WRITING.md`)
+# Spears System writing guide
 
-Every README, doc, landing page, and UI label follows **PostHog's public handbook** ([docs style guide](https://posthog.com/handbook/docs-and-wizard/docs-style-guide), [writing for developers](https://posthog.com/handbook/growth/marketing/writing-for-developers), [brand voice](https://posthog.com/handbook/company/brand), and [`STYLEGUIDE.md`](https://github.com/PostHog/posthog.com/blob/master/STYLEGUIDE.md)).
+Start with what your reader needs to know. If checkout timed out, say how long it took and how many people it affected. Leave the name of the design pattern in your notes.
+
+We follow **PostHog's public handbook** ([docs style guide](https://posthog.com/handbook/docs-and-wizard/docs-style-guide), [writing for developers](https://posthog.com/handbook/growth/marketing/writing-for-developers), [brand voice](https://posthog.com/handbook/company/brand), and [`STYLEGUIDE.md`](https://github.com/PostHog/posthog.com/blob/master/STYLEGUIDE.md)).
 
 **Precedence:** what Cameron says in chat → a project's own style guide (if it already has one) → this file.
 
@@ -8,12 +10,11 @@ Every README, doc, landing page, and UI label follows **PostHog's public handboo
 
 ## 1. Core principles
 
-1. **Assume almost nothing.** Features that feel obvious to you are new to the reader. Call out prerequisites and link to context on first mention.
-2. **Assume readers are busy.** Get straight to the point in the first sentence. Cut warm-up intros, throat-clearing, and "Introducing..." fluff.
-3. **Write like a smart friend.** Direct, honest, human, and occasionally slightly weird. Never talk down, and never sound like a stiff sales deck. Clear always beats clever.
-4. **Honest over polished.** State limitations and tradeoffs upfront. People trust blunt honesty over slick marketing claims.
-5. **Avoid hedging.** Ban "it depends" and "it's complicated." Take a stance, give a concrete example, or research until you can.
-6. **Don't be boring.** People scan before they read. Use short paragraphs (2–4 sentences), clear headings, tables, and real examples.
+1. **Give the answer first.** Name the action or outcome. Explain prerequisites before the first step that needs them.
+2. **Be specific about what you know.** Say who changed what, when, and how you know. If you haven't checked whether service recovered, say so. Keep estimates and limits visible.
+3. **Sound like someone who can help.** Use everyday words and contractions. “Your draft is right where you left it” works if you actually saved the draft. Skip jokes when someone is stuck, worried, or about to lose work.
+4. **Cut the running commentary.** A control rarely needs to explain its own shape, location, or interaction. “Stack trace (3 frames)” works with a mouse, keyboard, or screen reader.
+5. **Keep the facts that change a decision.** Cut repetition before cutting context. Give numbers their units and comparisons a date or baseline.
 
 ---
 
@@ -29,7 +30,7 @@ Every README, doc, landing page, and UI label follows **PostHog's public handboo
   - Do: `The script checks contrast in both themes.`
   - Don't: `Contrast is checked in both themes by the script.`
 - **Use contractions.** Write `don't`, `it's`, and `you'll`. Starting a sentence with `And` or `But` is fine.
-- **Plain words (grade 6–8).** Pick the simpler word every time (`use` over `utilize`, `start` over `commence`, `notifications` over `webhook config`).
+- **Plain words (grade 6–8).** Pick the simpler word every time (`use` over `utilize`, `start` over `commence`, `end` over `terminate`).
 - **American English.** Always use American spelling, grammar, and date formats (`color`, `center`, `behavior`, `optimize`, `January 1`).
 - **Sentence case for titles and headings.** Capitalize only the first word and proper nouns (`Documentation style guide`, never `Documentation Style Guide`).
 - **Capitalize specific product names only.** Proper noun products get capitals (`Spears Sans`, `PostHog Session Replay`); general categories stay lowercase (`design systems`, `session replay tools`, `feature flags`).
@@ -80,29 +81,32 @@ Organize product and technical docs in layers so readers jump straight to what t
 
 ---
 
-## 6. UI copy, errors, and marketing copy
+## 6. UI copy and errors
 
-- **Buttons:** Verb + noun (`Save draft`, `Delete project`), never `OK` or `Submit`.
-- **Errors:** State what failed and how to fix it in plain words (`Password needs at least 12 characters.`). Never apologize or blame the reader.
-- **Empty states:** Say what belongs here and how to add the first item.
-- **Landing pages and announcements:** Lead with the concrete outcome or problem solved, not a feature list. Show the real product, real numbers, and honest tradeoffs.
+- **Failure.** Give the outcome first, then the impact. Add a next step when you know one. Keep the exact code and trace available for investigation.
+- **Validation.** Put the rule above the field. When an answer fails, name the part to fix. If someone enters `-checkout`, say “Start and end with a letter.” Keep what they typed.
+- **Previews.** Show the result of the choices. If someone enters “Checkout API,” show `https://example.com/checkout-api`. Keep the name they entered in the field.
+- **Action.** Use a verb and its object. “Preview address” tells someone what the button does. “Mark as resolved” makes clear that the action changes a record.
+- **Confirmation.** Confirm the change you made. Keep the original facts in view. If a check ran, report the result separately with its time and scope.
+- **Empty state.** Say what belongs here and how to add the first item. If nothing needs attention, let that be enough.
+- **Announcements.** Lead with the concrete outcome. Show the real product, measurements, and limits.
 
----
+### One issue, three moments
 
-## 7. Check before calling it done (two-layer verification)
+| Moment | Copy |
+| --- | --- |
+| First report | Checkout timed out after 12.4 seconds. 48 people affected. |
+| Marked resolved | You marked this issue as resolved. Checkout hasn’t been retested. |
+| Marked unresolved | You marked this issue as unresolved. |
 
-Never rely on one check. PostHog pairs an automated linter with a fresh reviewer so mechanical mistakes and unnatural phrasing both get caught:
+Say “Checkout hasn’t been retested” only when you know no retest ran. When all you know is the status, stop after the first sentence.
 
-1. **Layer 1 — Mechanical linter (`check-writing.py`):** Run it on every README, doc, or markdown file you write or edit and fix every issue:
+## 7. Check the writing
+
+Run [check-writing.py](./check-writing.py) on every doc and copy file you edit.
 
 ```bash
-python3 /Users/cam/Projects/open-source/spears-system/check-writing.py README.md
+python3 check-writing.py README.md
 ```
 
-2. **Layer 2 — Fresh cold-read voice check:** For any customer-facing copy, README, or doc edit bigger than a typo, spawn a fresh subagent that sees **only** the final copy (never your reasoning or earlier drafts) and ask it to flag:
-   - Clichés, cute metaphors, or phrasing written just to dodge a banned word ("Your bank sets the pace").
-   - Warm-up sentences or throat-clearing that should be cut so the real answer comes first.
-   - Anything that sounds like AI filler, corporate copy, or a stiff manual instead of a smart friend talking plainly.
-   - Any sentence a reader would have to re-read to understand.
-
-Fix every valid catch before shipping.
+For anything more than a typo, give a fresh reviewer only the final text. Ask them to flag clichés, strained metaphors, warm-up lines, claims without evidence, and anything they had to read twice. Fix the valid catches and run the check again.

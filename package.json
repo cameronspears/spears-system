@@ -6,10 +6,12 @@
   "style": "spears-tokens.css",
   "exports": {
     ".": "./spears-tokens.css",
-    "./tokens.css": "./spears-tokens.css"
+    "./tokens.css": "./spears-tokens.css",
+    "./fonts.css": "./demo/spears-sans.css"
   },
   "files": [
     "spears-tokens.css",
+    "demo/",
     "DESIGN.md",
     "WRITING.md",
     "SKILL.md",

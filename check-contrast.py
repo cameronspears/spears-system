@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Verify Spears System colour pairs against both WCAG 2.2 and APCA (WCAG 3).
+"""Verify Spears System color pairs against WCAG 2.2 and Spears APCA targets.
 
 Usage:
   python3 check-contrast.py                  # audits all built-in Spears System Daylight + Twilight tokens
   python3 check-contrast.py '#141B1F' '#F1F3F2' ...   # audits custom fg/bg pairs
 """
+import re
 import sys
+from pathlib import Path
 
 def hex_to_rgb(h):
     h = h.lstrip('#')
@@ -34,26 +36,17 @@ def apca_lc(fg, bg):
     s = (yb ** 0.65 - yt ** 0.62) * 1.14
     return 0.0 if s > -0.1 else (s + 0.027) * 100
 
-THEMES = {
-    'DAYLIGHT': {
-        'surface': '#F1F3F2', 'surface-raised': '#FAFBF9', 'surface-sunken': '#E4E8E7',
-        'border-strong': '#667274', 'ink': '#141B1F', 'ink-muted': '#4B575E',
-        'accent': '#1B658A', 'on-accent': '#FAFBF9', 'accent-tint': '#DFEEF5',
-        'accent-inverse': '#7AC4E6', 'link': '#165475',
-        'success': '#1D6E5C', 'success-tint': '#DDF2EC',
-        'warning': '#8F5A0E', 'warning-tint': '#FAF0D7',
-        'danger': '#A33A5A', 'danger-tint': '#FBE7EE',
-    },
-    'TWILIGHT': {
-        'surface': '#13171A', 'surface-raised': '#1B2126', 'surface-sunken': '#0D1012',
-        'border-strong': '#74838E', 'ink': '#E6ECEF', 'ink-muted': '#ACB9C2',
-        'accent': '#7AC4E6', 'on-accent': '#13171A', 'accent-tint': '#152C38',
-        'accent-inverse': '#1B658A', 'link': '#89CCE9',
-        'success': '#6CD4BF', 'success-tint': '#112C27',
-        'warning': '#E5BD67', 'warning-tint': '#30250E',
-        'danger': '#F5A6BC', 'danger-tint': '#361923',
-    },
-}
+def palettes():
+    css = Path(__file__).with_name('spears-tokens.css').read_text()
+    def colors(selector):
+        block = css.split(selector + ' {', 1)[1].split('}', 1)[0]
+        return dict(re.findall(r'--([\w-]+):\s*(#[a-fA-F0-9]{6});', block))
+
+    dark = colors(':root[data-theme="dark"]')
+    if dark != colors(':root:not([data-theme="light"])'):
+        sys.exit('Twilight colors differ between automatic and manual themes.')
+    return {'DAYLIGHT': colors(':root'), 'TWILIGHT': dark}
+
 
 CHECKS = [
     ('ink', 'surface', 4.5, 75),
@@ -64,6 +57,14 @@ CHECKS = [
     ('accent-inverse', 'ink', 4.5, 60),
     ('link', 'surface', 4.5, 60),
     ('border-strong', 'surface-raised', 3.0, 30),
+    ('border-strong', 'surface', 3.0, 30),
+    ('focus', 'surface', 3.0, 30),
+    ('focus', 'surface-raised', 3.0, 30),
+    ('accent', 'surface', 4.5, 60),
+    ('success', 'surface', 4.5, 60),
+    ('success', 'surface-raised', 4.5, 60),
+    ('danger', 'surface-raised', 4.5, 60),
+    ('danger', 'surface', 4.5, 60),
     ('accent', 'accent-tint', 4.5, 60),
     ('success', 'success-tint', 4.5, 60),
     ('warning', 'warning-tint', 4.5, 60),
@@ -79,8 +80,9 @@ def main():
             print(f'{fg} on {bg}: WCAG {w:.2f}:1 ({grade}) | APCA Lc {a:+.1f}')
         return
 
+    themes = palettes()
     failed = 0
-    for mode, t in THEMES.items():
+    for mode, t in themes.items():
         print(f'=== {mode} ===')
         for fg, bg, req_w, req_a in CHECKS:
             w, a = wcag_ratio(t[fg], t[bg]), apca_lc(t[fg], t[bg])
@@ -88,7 +90,7 @@ def main():
             if not ok:
                 failed += 1
             print(f'  {fg:14s} on {bg:14s}: WCAG {w:5.2f}:1 | APCA Lc {a:+6.1f} | {"PASS" if ok else "FAIL"}')
-    total = len(THEMES) * len(CHECKS)
+    total = len(themes) * len(CHECKS)
     print(f'\nResult: {total - failed}/{total} pairs passed WCAG 2.2 + APCA.')
     sys.exit(1 if failed else 0)
 

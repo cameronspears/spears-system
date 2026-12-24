@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notification settings · Spears System</title>
+  <link rel="stylesheet" href="../spears-tokens.css">
+  <link rel="stylesheet" href="spears-sans.css">
+</head>
+<body class="spears">
+  <main class="s-page s-form">
+    <div class="s-group">
+      <a href="index.html#controls">Back to controls &amp; charts</a>
+      <h1>Notification settings</h1>
+      <p>This demo won’t send email or save changes.</p>
+    </div>
+    <form class="s-form" novalidate>
+      <div class="s-group">
+        <label for="email">Send updates to</label>
+        <input class="s-field" id="email" name="email" type="email" autocomplete="email" value="team@example.com" required>
+        <div class="s-error" id="error" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8Z M12 7v6m0 4h.01"/></svg>
+          <p></p>
+        </div>
+      </div>
+      <fieldset>
+        <legend>Email me when</legend>
+        <label class="s-row"><input type="checkbox" name="event" value="checkout" checked>A new issue affects checkout</label>
+        <label class="s-row"><input type="checkbox" name="event" value="assigned" checked>Someone assigns me an issue</label>
+        <label class="s-row"><input type="checkbox" name="event" value="status">An issue I follow changes status</label>
+        <label class="s-row"><input type="checkbox" name="event" value="release">A release goes live</label>
+        <label class="s-row"><input type="checkbox" name="event" value="deployment" checked>A deployment fails</label>
+        <label class="s-row"><input type="checkbox" name="event" value="latency">Median load time exceeds 500 ms</label>
+      </fieldset>
+      <fieldset>
+        <legend>How often</legend>
+        <div class="s-options">
+          <label class="s-row"><input type="radio" name="frequency" value="right away" checked>Right away</label>
+          <label class="s-row"><input type="radio" name="frequency" value="once a day">Daily</label>
+          <label class="s-row"><input type="radio" name="frequency" value="once a week">Weekly</label>
+        </div>
+      </fieldset>
+      <div class="s-group">
+        <button type="submit" class="s-button">Preview settings</button>
+        <p role="status"></p>
+      </div>
+    </form>
+  </main>
+  <script src="preview.js"></script>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme');
+    if (theme === 'dark' || theme === 'light') {
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('a').href = 'index.html?theme=' + theme + '#controls';
+    }
+    previewForm(document.querySelector('form'), data => {
+      const count = data.getAll('event').length;
+      if (!count) return 'You’d get no email updates.';
+      const events = count === 1 ? '1 event' : count + ' events';
+      return `${data.get('email')} would get updates for ${events} ${data.get('frequency')}.`;
+    }, field => field.validity.valid ? '' : 'Enter one email address, such as team@example.com.');
+  </script>
+</body>
+</html>

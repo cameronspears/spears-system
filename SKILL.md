@@ -1,29 +1,23 @@
 ---
 name: design
-description: Apply the Spears System (Spears Sans, Glacier × Paul Tol Daylight/Twilight palette, Spears Fillet squircles, PostHog handbook craft and writing style, Sentry hierarchy, Lucide/Feather optical icons, NN/g feedback & Undo toasts, asymmetric motion, and glide-scroll) to any visual UI, web page, app screen, component, deck, chart, README, doc, or copy.
+description: Apply Spears System to screens, charts, decks, docs, and UI copy. Use Spears Sans, Glacier blue, Spears Fillet corners, and controls that press down. Check both themes, keyboard use, and small screens.
 ---
 
 # Spears System design and writing skill
 
-Before building or editing anything visual (web pages, app screens, components, decks, or charts), follow [`DESIGN.md`](./DESIGN.md) and load tokens from [`spears-tokens.css`](./spears-tokens.css).
+Read the request and the project's own guides first. Follow [DESIGN.md](./DESIGN.md) for visual work and [WRITING.md](./WRITING.md) for copy. If this skill is a symlink, resolve it and read both files beside the original.
 
-Before writing or editing any README, doc, landing page, or UI copy, follow [`WRITING.md`](./WRITING.md) (PostHog handbook style).
+## Build the screen
 
-## Quick workflow
+1. Lead with the subject and the most useful fact. When something fails, name the failure and its impact. Keep design explanations in the docs.
+2. Import [spears-tokens.css](./spears-tokens.css) or `@import "spears-system"`. Load Spears Sans at 400, 500, 600, and 700. Add `.spears` to the app root, or map the shared variables to existing components.
+3. Align headings, facts, and actions. Use space before adding borders. Keep body copy at 16px or larger. Save Glacier and the 2px press for the main action. Keep the corners that echo Spears Sans.
+4. Put format rules above the field. Show short lists of choices with a label beside each control. Wait for submit to flag errors. Keep the answers and clear each error when the answer works. Check the preview with none, one, and all selected.
+5. Try the longest status and error. Keep the headline and open trace in place. Leave keyboard focus on the action. Change the state word and shape together. Announce only what changed. A status edit tells you nothing about recovery.
+6. Read the chart without looking at the line. Check the latest value, date, and comparison against the data. Try a second screen and fix shared problems in the stylesheet.
 
-### Visual work
-1. **Check for an existing project system first.** If the repo already has its own tokens or design system, extend it and apply Spears System to fill gaps and enforce accessibility.
-2. **Import tokens first:** `@import "spears-system"` or inline `/Users/cam/Projects/open-source/spears-system/spears-tokens.css`. Never hardcode hex values in UI components.
-3. **Load Spears Sans:** `/Users/cam/Projects/spears-sans/fonts/web/SpearsSans-{Regular,Medium,SemiBold,Bold}.woff2` (`css/spears-sans.css`).
-4. **Wire `glide-scroll`** (`npm install glide-scroll`, `catchUpMs: 120`) at the root of web pages/apps for smooth desktop mouse-wheel scrolling.
-5. **Verify before calling it done:**
-   - Run `python3 /Users/cam/Projects/open-source/spears-system/check-contrast.py` if you add or adjust any color token.
-   - Visually inspect in a real browser across **Daylight** and **Twilight** themes, `1440px` / `375px` / `320px` widths, keyboard Tab flow, reduced motion, and `0` console errors.
+## Verify the result
 
-### Writing (READMEs, docs, and copy)
-1. **Follow [`WRITING.md`](./WRITING.md)** (symlinked at `~/.claude/WRITING.md`): direct, honest, active voice, address the reader as "you," sentence case headings, American English, zero corporate buzzwords, zero hedging, zero emoji.
-2. **Verify before calling it done (two layers):**
-   - Run `python3 /Users/cam/Projects/open-source/spears-system/check-writing.py <file>` and fix every issue.
-   - For any non-trivial README, doc, or customer-facing copy change, run a fresh cold-read subagent on the final copy alone to catch clichés, metaphors, warm-up fluff, and AI-sounding phrasing.
-
-Read the full specification, hard rules, color roles, geometry, components, writing rules, and checklist in [`DESIGN.md`](./DESIGN.md) (symlinked at `~/.claude/DESIGN.md`) and [`WRITING.md`](./WRITING.md) (symlinked at `~/.claude/WRITING.md`).
+- Check Daylight and Twilight at 1440, 375, and 320px. Try Tab, Shift+Tab, arrows, Enter, and Space. Reverse the action. Check focus, layout, and feedback without color and with reduced motion. Read the console.
+- Run `python3 check-contrast.py` from the system directory. Check the actual colors on screen too.
+- Run `python3 check-writing.py <file>` on each changed doc and copy file. For substantial changes, give a fresh reviewer the final text alone. Fix unclear claims, filler, and forced jokes.
