@@ -23,7 +23,7 @@
     }
     [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--space-6); }
     [role="tab"] { font: var(--type-label); min-height: var(--space-8); color: var(--ink-muted); }
-    [role="tab"][aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -2px currentColor; }
+    [role="tab"][aria-selected="true"] { font-variation-settings: "GRAD" 22; color: var(--ink); box-shadow: inset 0 -2px currentColor; }
     [role="tab"]:focus-visible { outline-offset: -2px; }
     @media (max-width: 55rem) {
       [role="tablist"] { order: 1; width: 100%; justify-content: space-between; gap: var(--space-1); }
@@ -59,12 +59,21 @@
     .metric { margin-top: var(--space-1); font: var(--type-title); letter-spacing: var(--track-title); }
     .metric + .s-label { margin-top: var(--space-1); }
     .weights { flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
-    .weights button { font: var(--type-label); color: var(--ink-muted); }
+    .weights button {min-height:var(--control-height); font: var(--type-label); color: var(--ink-muted); }
     @media (max-width: 25rem) { .weights { column-gap: var(--space-2); } }
     .weights [aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px currentColor; }
     #specimen-headline { min-inline-size: 0; text-wrap: wrap; }
     .s-hero + .s-section { border-block-start: 1px solid var(--border); }
-    .samples, .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--space-5); }
+    .try-type { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+    .try-type > div { display: grid; justify-items: start; align-content: start; gap: var(--space-3); }
+    .try-type button { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+    .try-type .id { font-size: .875rem; font-weight: 500; }
+    .try-type .price { font-weight: 400; font-size: 1.75rem; line-height: 1.25; border-inline-end: 1px solid var(--border-strong); }
+    .try-type button::before { content: ''; display: inline-block; width: .75em; height: .75em; margin-inline-end: .5em; border: 1px solid currentColor; border-radius: var(--radius-sm); }
+    .try-type button[aria-pressed="true"]::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--surface-raised); }
+    .try-type button[aria-pressed="true"] { font-variation-settings: "GRAD" 22; text-decoration-thickness: 2px; }
+    @media (max-width: 36rem) { .try-type { grid-template-columns: 1fr; } }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--space-5); }
     .swatches button { text-align: left; display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); align-items: center; }
     .chip { grid-row: span 2; inline-size: var(--control-height); block-size: var(--control-height); border: 1px solid var(--border-strong); border-radius: var(--radius-md); corner-shape: squircle; }
     .sample { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-2); align-items: baseline; padding-block: var(--space-4); }
@@ -195,18 +204,28 @@ at handleRequest (edge/router.ts:31:18)</pre>
         <div class="s-row">
           <h2>Spears Sans</h2>
           <div class="weights" role="group" aria-label="Font weight">
-            <button data-weight="400" aria-pressed="false">Regular</button>
-            <button data-weight="500" aria-pressed="true">Medium</button>
-            <button data-weight="600" aria-pressed="false">Semibold</button>
-            <button data-weight="700" aria-pressed="false">Bold</button>
+            <button data-weight="390" aria-pressed="false"><span class="long">Portfolio</span><span class="short">390</span></button>
+            <button data-weight="400" aria-pressed="false"><span class="long">Regular</span><span class="short">400</span></button>
+            <button data-weight="500" aria-pressed="true"><span class="long">Medium</span><span class="short">500</span></button>
+            <button data-weight="600" aria-pressed="false"><span class="long">Semibold</span><span class="short">600</span></button>
+            <button data-weight="700" aria-pressed="false"><span class="long">Bold</span><span class="short">700</span></button>
           </div>
         </div>
-        <p class="s-label" id="edit-hint">Edit the ferry sentence. Medium uses the headline style. The other weights use the text style.</p>
+        <p class="s-label" id="edit-hint">Edit the ferry sentence. Compare the lighter portfolio heading at 390 with the sharper Medium at 500.</p>
       </div>
-      <div class="s-section samples">
-        <div><p class="s-label">Similar shapes</p><h2>I l 1 &nbsp; O0 &nbsp; 69 &nbsp; QJ &nbsp; q</h2></div>
-        <div><p class="s-label">Tabular figures</p><h2 class="s-number">$1,089.00<br>$4,619.50</h2></div>
-        <div><p class="s-label">Punctuation</p><h2>i &nbsp; j &nbsp; . &nbsp; , &nbsp; : &nbsp; ; &nbsp; ! &nbsp; ?</h2></div>
+      <div class="s-section try-type">
+        <div>
+          <h2>Order IDs</h2>
+          <p>Read the code aloud. Can you tell O from zero?</p>
+          <span id="code" class="id s-number s-id">Il1-O0-204</span>
+          <button type="button" id="mark" aria-pressed="true" aria-controls="code">Slash the zeros</button>
+        </div>
+        <div>
+          <h2>Prices</h2>
+          <p>Watch the right edge as the digits get heavier.</p>
+          <span id="price" class="price s-number">$1,069.00</span>
+          <button type="button" id="emphasis" aria-pressed="false" aria-controls="price">Emphasize price</button>
+        </div>
       </div>
       <div class="s-section">
         <h2>Type scale</h2>
@@ -216,7 +235,13 @@ at handleRequest (edge/router.ts:31:18)</pre>
 
     <section id="panel-colour" role="tabpanel" aria-labelledby="tab-colour" hidden>
       <div class="s-section s-stack">
-        <h1>Color &amp; contrast</h1>
+        <div class="s-row">
+          <h1>Color &amp; contrast</h1>
+          <div class="weights" role="group" aria-label="Palette">
+            <button data-palette-choice="glacier" aria-pressed="true">Glacier</button>
+            <button data-palette-choice="mono" aria-pressed="false">Portfolio</button>
+          </div>
+        </div>
         <p id="copy-toast" role="status">Select a color to copy its CSS variable.</p>
         <div id="swatches" class="swatches"></div>
       </div>
@@ -257,8 +282,22 @@ at handleRequest (edge/router.ts:31:18)</pre>
   <script>
     const find = selector => document.querySelector(selector);
     const root = document.documentElement;
-    const tokens = getComputedStyle(root);
-    const token = name => tokens.getPropertyValue('--' + name).trim();
+    const palette = new URLSearchParams(location.search).get('palette');
+    root.dataset.palette = palette === 'mono' ? 'mono' : 'glacier';
+    // Resolve the actual color, including light-dark() and aliases, before comparing it.
+    const probe = document.createElement('span');
+    probe.hidden = true;
+    document.body.append(probe);
+    function token(name) {
+      probe.style.color = 'var(--' + name + ')';
+      const rgb = getComputedStyle(probe).color.match(/\d+/g);
+      return '#' + rgb.slice(0, 3).map(n => Number(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+    for (const [id, style] of [['mark', 's-id'], ['emphasis', 's-emphasis']]) {
+      const button = document.getElementById(id);
+      const sample = document.getElementById(button.getAttribute('aria-controls'));
+      button.onclick = () => button.setAttribute('aria-pressed', sample.classList.toggle(style));
+    }
 
     const samples = [
       ['display', 'The last ferry leaves at 6:45 pm.', 'display'],
@@ -294,6 +333,7 @@ at handleRequest (edge/router.ts:31:18)</pre>
     weights.forEach(button => button.onclick = () => {
       const headline = find('#specimen-headline');
       headline.style.fontWeight = button.dataset.weight;
+      headline.style.letterSpacing = button.dataset.weight === '390' ? 'normal' : '';
       headline.style.fontFamily = button.dataset.weight === '500' ? '' : 'var(--font-sans)';
       weights.forEach(item => item.setAttribute('aria-pressed', item === button));
     });
@@ -384,7 +424,14 @@ at handleRequest (edge/router.ts:31:18)</pre>
       themeButton.setAttribute('aria-label', dark ? 'Twilight. Switch to Daylight' : 'Daylight. Switch to Twilight');
       find('#sun').style.display = dark ? 'none' : '';
       find('#moon').style.display = dark ? '' : 'none';
-      find('#settings-link').href = 'settings.html?theme=' + root.dataset.theme;
+      find('#settings-link').href = 'settings.html?theme=' + root.dataset.theme + '&palette=' + root.dataset.palette;
+      for (const option of document.querySelectorAll('[data-palette-choice]')) {
+        option.setAttribute('aria-pressed', option.dataset.paletteChoice === root.dataset.palette);
+        option.onclick = () => {
+          root.dataset.palette = option.dataset.paletteChoice;
+          setTheme(root.dataset.theme === 'dark');
+        };
+      }
       renderColours();
     }
     const theme = new URLSearchParams(location.search).get('theme');

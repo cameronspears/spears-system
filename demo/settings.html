@@ -60,10 +60,13 @@
   </main>
   <script src="preview.js"></script>
   <script>
-    const theme = new URLSearchParams(location.search).get('theme');
+    const options = new URLSearchParams(location.search);
+    const theme = options.get('theme');
+    const palette = options.get('palette') === 'mono' ? 'mono' : 'glacier';
+    document.documentElement.dataset.palette = palette;
     if (theme === 'dark' || theme === 'light') {
       document.documentElement.dataset.theme = theme;
-      document.querySelector('a').href = 'index.html?theme=' + theme + '#controls';
+      document.querySelector('a').href = 'index.html?theme=' + theme + '&palette=' + palette + '#controls';
     }
     const form = document.querySelector('form');
     previewForm(form, data => {

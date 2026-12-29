@@ -36,7 +36,17 @@ Use the named roles as CSS font shorthands, such as `font: var(--type-body)`. Si
 - Use `.s-page` for a centered 60rem workspace, `.s-stack` for related items, `.s-row` for wrapping label and action pairs, and `.s-section` between subjects. Line up headings, facts, and controls along one edge.
 - Space in multiples of 4px. Try 4 or 8px within a fact, 16px between related items, and 32 or 48px between sections. Let rows wrap and long addresses break. Keep body copy at 16px or larger.
 
+### When to share a rule
+
+Start with two screens. The portfolio navigation and the tabs in the [demo](./demo/index.html) both need to mark a selection without moving the other links. Use the adaptive upright with `.s-emphasis` and keep the underline. The extra weight fades above 600 and stops at 700. Use a checkmark or another visible cue when weight alone would carry the meaning.
+
+Keep a rule local when the second screen needs different behavior. For example, use `.s-id` for order IDs read over the phone. Use `.s-number` for prices. The zeros keep their usual shape in prices.
+
+For essays, use `.s-reading` on the article body. Its paragraphs use the lead size and stop at 65ch. Let a diagram or photograph fill the available width and keep the explanation beside it.
+
 ## Color and depth
+
+Use `data-palette="mono"` on `html` for the portfolio. Use the default Glacier palette in tools. Both keep the same focus, press, and keyboard behavior. Show status words in both palettes.
 
 Set `data-theme="light"` or `data-theme="dark"` on `html`. Omit it to follow the device. Daylight uses deep slate ink on chalk. Twilight uses soft white on basalt. Use solid backgrounds. Keep the canvas clear of gradients, decorative stripes, and stock art.
 

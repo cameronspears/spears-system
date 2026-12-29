@@ -45,7 +45,16 @@ def palettes():
     dark = colors(':root[data-theme="dark"]')
     if dark != colors(':root:not([data-theme="light"])'):
         sys.exit('Twilight colors differ between automatic and manual themes.')
-    return {'DAYLIGHT': colors(':root'), 'TWILIGHT': dark}
+    themes = {'DAYLIGHT': colors(':root'), 'TWILIGHT': dark}
+    mono = css.split(':root[data-palette="mono"] {', 1)[1].split('}', 1)[0]
+    pairs = re.findall(r'--([\w-]+): light-dark\((#[\da-fA-F]{6}), (#[\da-fA-F]{6})\)', mono)
+    aliases = re.findall(r'--([\w-]+): var\(--([\w-]+)\)', mono)
+    for mode, index in [('DAYLIGHT', 1), ('TWILIGHT', 2)]:
+        values = {pair[0]: pair[index] for pair in pairs}
+        for name, ref in aliases:
+            values[name] = values[ref]
+        themes['PORTFOLIO ' + mode] = values
+    return themes
 
 
 CHECKS = [
