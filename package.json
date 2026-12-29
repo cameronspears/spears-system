@@ -1,6 +1,6 @@
 {
   "name": "spears-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Spears System: Glacier x Paul Tol CSS tokens, agent-ready DESIGN.md, WRITING.md & SKILL.md, WCAG + APCA contrast checker, PostHog prose linter, and live interactive specimen.",
   "main": "spears-tokens.css",
   "style": "spears-tokens.css",
