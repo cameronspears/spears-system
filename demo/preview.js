@@ -29,7 +29,7 @@ function previewForm(form, describe, check) {
     const message = check(field);
     showError(message);
     if (message) return field.focus();
-    result.textContent = describe(new FormData(form));
+    result.replaceChildren(describe(new FormData(form)));
     result.scrollIntoView({ block: 'nearest' });
   };
 }

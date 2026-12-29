@@ -83,6 +83,7 @@ Organize product and technical docs in layers so readers jump straight to what t
 
 ## 6. UI copy and errors
 
+- **Invitation.** Include the fact someone needs to say yes. “There’s room for two more bikes” tells you whether you and a friend can ride together.
 - **Failure.** Give the outcome first, then the impact. Add a next step when you know one. Keep the exact code and trace available for investigation.
 - **Validation.** Put the rule above the field. When an answer fails, name the part to fix. If someone enters `-checkout`, say “Start and end with a letter.” Keep what they typed.
 - **Previews.** Show the result of the choices. If someone enters “Checkout API,” show `https://example.com/checkout-api`. Keep the name they entered in the field.

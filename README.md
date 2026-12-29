@@ -4,7 +4,7 @@ Spears System gives web apps a shared type scale, colors, controls, and writing 
 
 ## Try it
 
-[Download the project](https://github.com/cameronspears/spears-system/archive/refs/heads/main.zip), unzip it, and open `demo/index.html` in your browser. Choose **Controls & charts**. Open the stack trace and change the issue status. Narrow the window to the width of a phone and try **Notification settings**. Both pages work offline.
+[Download the project](https://github.com/cameronspears/spears-system/archive/refs/heads/main.zip), unzip it, and open `demo/index.html` in your browser. Edit the ferry headline. Switch between Medium and Regular to see how the ends of the letters change. Choose **Controls & charts**. Open the stack trace and change the issue status. Narrow the window to the width of a phone and try **Notification settings**. Both pages work offline.
 
 To compare versions, [download the blind test](https://github.com/cameronspears/spears-system/releases/download/v1.0.0/compare.html) or open `research/compare.html` from the ZIP. Try both versions before reading the [measurements and sources](./research/README.md).
 
@@ -17,11 +17,13 @@ Copy [spears-tokens.css](./spears-tokens.css) and the [Spears Sans faces](./demo
 <link rel="stylesheet" href="spears-sans.css">
 <main class="spears">
   <section class="s-page s-section s-stack">
-    <h1>Checkout timed out after 12.4 seconds</h1>
-    <p>48 people affected</p>
+    <h1 class="s-headline">The last ferry leaves at 6:45 pm.</h1>
+    <p>There’s room for two more bikes.</p>
   </section>
 </main>
 ```
+
+The font stylesheet includes four weights of Spears Sans and one sharper Medium for headlines. Add `.s-hero` to the section to scale the headline with its width. Older font stylesheets fall back to the rounder Spears Sans Medium.
 
 If you already have the package, import the tokens with `@import "spears-system"`. Load the fonts with `@import "spears-system/fonts.css"`. Use the variables directly or add `.spears` for the shared styles.
 

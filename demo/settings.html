@@ -6,13 +6,26 @@
   <title>Notification settings · Spears System</title>
   <link rel="stylesheet" href="../spears-tokens.css">
   <link rel="stylesheet" href="spears-sans.css">
+  <style>
+    .settings { display: grid; gap: var(--space-6); padding-block: var(--section-gap); }
+    .settings > div { display: grid; align-content: start; gap: var(--space-4); }
+    .settings > div p { color: var(--ink-muted); }
+    .settings .frequency { padding-top: var(--space-4); border-top: 1px solid var(--border); font: var(--type-label); }
+    .frequency select { padding-inline: var(--space-3); background: var(--surface-raised); border: 1px solid var(--border-strong); border-radius: var(--radius-md); font: var(--type-body); }
+    [role="status"] ul { padding-left: var(--space-5); margin: var(--space-2) 0; }
+    [role="status"] li + li { margin-top: var(--space-1); }
+    @media (min-width: 50rem) {
+      .settings { grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 8%; }
+      .settings p { max-width: 32ch; }
+    }
+  </style>
 </head>
 <body class="spears">
-  <main class="s-page s-form">
+  <main class="s-page settings">
     <div class="s-group">
       <a href="index.html#controls">Back to controls &amp; charts</a>
       <h1>Notification settings</h1>
-      <p>This demo won’t send email or save changes.</p>
+      <p>Try the controls. This example won’t send email or save changes.</p>
     </div>
     <form class="s-form" novalidate>
       <div class="s-group">
@@ -25,24 +38,23 @@
       </div>
       <fieldset>
         <legend>Email me when</legend>
-        <label class="s-row"><input type="checkbox" name="event" value="checkout" checked>A new issue affects checkout</label>
-        <label class="s-row"><input type="checkbox" name="event" value="assigned" checked>Someone assigns me an issue</label>
-        <label class="s-row"><input type="checkbox" name="event" value="status">An issue I follow changes status</label>
-        <label class="s-row"><input type="checkbox" name="event" value="release">A release goes live</label>
-        <label class="s-row"><input type="checkbox" name="event" value="deployment" checked>A deployment fails</label>
-        <label class="s-row"><input type="checkbox" name="event" value="latency">Median load time exceeds 500 ms</label>
+        <label class="s-toggle">A new issue affects checkout<input type="checkbox" name="event" value="checkout" checked></label>
+        <label class="s-toggle">Someone assigns me an issue<input type="checkbox" name="event" value="assigned" checked></label>
+        <label class="s-toggle">An issue I follow changes status<input type="checkbox" name="event" value="status"></label>
+        <label class="s-toggle">A release goes live<input type="checkbox" name="event" value="release"></label>
+        <label class="s-toggle">A deployment fails<input type="checkbox" name="event" value="deployment" checked></label>
+        <label class="s-toggle">Median load time exceeds 500&nbsp;ms<input type="checkbox" name="event" value="latency"></label>
       </fieldset>
-      <fieldset>
-        <legend>How often</legend>
-        <div class="s-options">
-          <label class="s-row"><input type="radio" name="frequency" value="right away" checked>Right away</label>
-          <label class="s-row"><input type="radio" name="frequency" value="once a day">Daily</label>
-          <label class="s-row"><input type="radio" name="frequency" value="once a week">Weekly</label>
-        </div>
-      </fieldset>
+      <label class="frequency s-row">How often
+        <select name="frequency">
+          <option value="Immediate">Right away</option>
+          <option>Daily</option>
+          <option selected>Weekly</option>
+        </select>
+      </label>
       <div class="s-group">
-        <button type="submit" class="s-button">Preview settings</button>
-        <p role="status"></p>
+        <button type="submit" class="s-button">Preview updates</button>
+        <div role="status" aria-atomic="true"></div>
       </div>
     </form>
   </main>
@@ -53,11 +65,21 @@
       document.documentElement.dataset.theme = theme;
       document.querySelector('a').href = 'index.html?theme=' + theme + '#controls';
     }
-    previewForm(document.querySelector('form'), data => {
-      const count = data.getAll('event').length;
-      if (!count) return 'You’d get no email updates.';
-      const events = count === 1 ? '1 event' : count + ' events';
-      return `${data.get('email')} would get updates for ${events} ${data.get('frequency')}.`;
+    const form = document.querySelector('form');
+    previewForm(form, data => {
+      const selected = form.querySelectorAll('input[name="event"]:checked');
+      if (!selected.length) return 'No events selected for this preview.';
+      const preview = document.createDocumentFragment();
+      const title = document.createElement('strong');
+      title.textContent = `${data.get('frequency')} updates for ${data.get('email')}`;
+      const list = document.createElement('ul');
+      for (const option of selected) {
+        const item = document.createElement('li');
+        item.textContent = option.labels[0].textContent.trim();
+        list.append(item);
+      }
+      preview.append(title, list);
+      return preview;
     }, field => field.validity.valid ? '' : 'Enter one email address, such as team@example.com.');
   </script>
 </body>
